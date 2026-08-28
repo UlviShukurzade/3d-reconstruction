@@ -1,0 +1,19 @@
+# local captures and reconstruction outputs (large, and they contain real interiors)
+videos/
+output/
+*.glb
+*.mp4
+*.MOV
+*.zip
+
+# papers / reference PDFs (copyrighted — do not commit)
+*.pdf
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# tooling / os
+.DS_Store
+.claude/settings.local.json

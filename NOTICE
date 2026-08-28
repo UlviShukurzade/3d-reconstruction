@@ -1,0 +1,49 @@
+NOTICE — third-party components and use restrictions
+====================================================
+
+The MIT license in LICENSE covers ONLY the code authored in this repository:
+
+    modal_genrecon.py, modal_nerfcapture.py, modal_mast3r.py, and docs/.
+
+This code is a *driver*. It does not contain, vendor, or redistribute any
+third-party model, checkpoint, or source. At build time it clones upstream
+repositories and downloads published checkpoints into a Modal image. Those
+components carry their own licenses, and some of them are NOT free for
+commercial use.
+
+READ THIS BEFORE USING THIS PIPELINE FOR ANYTHING COMMERCIAL.
+
+Upstream components pulled in at build/run time
+-----------------------------------------------
+
+  Component                     Role                     License
+  ---------------------------------------------------------------------------
+  GenRecon (TUM)                generative backend       MIT
+  Trellis.2-4B                  base generative model    MIT
+  DINOv3 (Meta)                 view conditioning        DINOv3 License (AUP)
+  CuMesh / FlexGEMM / o-voxel   native inference deps    MIT
+  xatlas / utils3d              native inference deps    MIT
+  COLMAP                        structure from motion    BSD
+  nvdiffrast + nvdiffrec        texture bake             NVIDIA Source Code
+                                                         License — NON-COMMERCIAL
+  MASt3R / DUSt3R (Naver)       optional pose solver     CC BY-NC-SA 4.0
+                                                         — NON-COMMERCIAL
+  GenRecon checkpoints (.pt)    released weights         see docs/LICENSE_AUDIT.md
+
+Commercial use status
+---------------------
+
+As assembled, this pipeline is NOT usable in a commercial product:
+
+  * nvdiffrast runs on every reconstruction (the texture bake) and its license
+    permits research and evaluation only.
+  * modal_mast3r.py depends on MASt3R, which is CC BY-NC-SA (non-commercial).
+    It is optional; the default COLMAP path does not use it.
+  * The provenance of the released checkpoints is not fully settled.
+
+Research, evaluation, personal, and portfolio use are permitted by every
+license above. A full component-by-component analysis, including what would
+have to change to clear a commercial path, is in docs/LICENSE_AUDIT.md.
+
+Nothing here is legal advice. Re-verify every upstream license before relying
+on it — licenses change.
