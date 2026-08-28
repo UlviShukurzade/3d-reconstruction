@@ -4,12 +4,21 @@ A serverless GPU pipeline that turns a single handheld phone video of an interio
 textured 3D mesh (GLB), built for a real-estate use case: an agent walks a property once,
 and gets back a model.
 
-<!-- ─────────────────────────────────────────────────────────────────────────────
-     TODO BEFORE PUBLISHING — replace this block with one render of a real result.
-     A single before/after image or a short GIF does more here than any paragraph.
-     Use a space you own or have permission to publish, and check the render for
-     documents, screens, photographs, or anything else identifying.
-     ───────────────────────────────────────────────────────────────────────────── -->
+<p align="center">
+  <img src="docs/img/example.jpg" width="900"
+       alt="Two panels side by side. Left, labelled Video Capture: a frame from the input phone
+            video showing a desk in a room corner, with a monitor, angled lamp, laptop, flowers
+            and loaded shelves above. Right, labelled Reconstruction: the same corner rendered
+            from the generated 3D mesh at a matching angle, with the desk, chair, monitor, lamp
+            and flowers recovered and the fine shelf clutter softened.">
+</p>
+
+<p align="center">
+  <sub><b>One handheld phone walkthrough, no depth sensor, no rig.</b> Desk, chair, monitor, lamp
+  and flower stems hold their shape; small high-frequency clutter on the shelves softens — which
+  is exactly what the quality levers in <a href="docs/HIGH_IMPACT_HINTS.md">HIGH_IMPACT_HINTS.md</a>
+  are ranked against.</sub>
+</p>
 
 ## What is mine and what is not
 
